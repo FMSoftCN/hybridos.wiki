@@ -36,7 +36,7 @@ only multithreading, the reqeust responder may run in a thread.
 
 The app framework should hide the details of the different application
 protocols, so the app can use one reqeust responder to serve a request
-in different protocols, for example, HTTP, WebSocket, or MQTT.
+in different protocols, for example, HTTP, CoAP, or MQTT.
 
 In order to achieve the above goals, we use data bus as an infrastructure,
 which interchanges the data between different activities and services

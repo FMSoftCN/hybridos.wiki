@@ -196,8 +196,8 @@ For more information, please refer to [HybridOS App Framework].
 HybridOS app engine (`HAE` for short) can runs on various client platforms,
 including Android, iOS, Windows, and Linux.
 
-HAE is a user agent of HVML (HybridOS View Markup Language). It contains 
-the V8 JavaScript engine and the HVML renderer.
+HAE is a user agent of HVML (HybridOS View Markup Language). It contains
+the V8 JavaScript engine and the HVML/CSS parser and renderer.
 
 The developer can directly run a HybridOS app in HAE, just like visiting
 a webpage in a web browser. Or you can wrap the app with HAE SDK as a
