@@ -8,12 +8,65 @@ Status: Proposal
 
 *Copyright Notice*
 
-Copyright (C) 2018, 2019 [FMSoft Technologies]  
+Copyright (C) 2019 [FMSoft Technologies]  
 All Rights Reserved.
 
 ## Introduction
 
 Only a new app framework can define a new operating system.
+
+Per a HybridOS app, because it can run on device side and client side,
+the app framework should be platform independent.
+
+Generally, a HybridOS app consists zero, one, or multiple activities,
+and one or multiple request responders.
+
+An activity is a screen or a page visible to the end user, the user
+can interact with the app to complete some tasks.
+
+A request responder feeds the real result data for different system
+services or requests from network or other HybridOS apps.
+
+### Goals
+
+The app framework should hide the details of the different runtime
+platforms. For example, on a platform that supports multiple processes,
+a service request responder of an HybridOS App may run in a
+separate process on that platform, but on a platform that supports
+only multithreading, the reqeust responder may run in a thread.
+
+The app framework should hide the details of the different application
+protocols, so the app can use one reqeust responder to serve a request
+in different protocols, for example, HTTP, WebSocket, or MQTT.
+
+In order to achieve the above goals, we use a data bus mechanism,
+which interchanges the data between different activities and services
+in JSON format, and we use URLs to locate the resource, regardless
+a service is running in the same process, other process.
+
+For an app which interacts with users with a display, the framework
+introduce [HybridOS View Markup Language] (HVML).
+
+## hBus
+
+TBC...
+
+### Universal Resource Location
+
+TBC...
+
+## Activity and Intent
+
+TBC...
+
+## Service Responder
+
+TBC...
+
+### Representation of Response Data
+
+TBC...
+
 
 [Beijing FMSoft Technologies Co., Ltd.]: https://www.fmsoft.cn
 [FMSoft Technologies]: https://www.fmsoft.cn
