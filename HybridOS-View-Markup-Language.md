@@ -117,6 +117,7 @@ However, you still need to write a piece of script code to clone the
 template in HTML. But in HVML, you can use the following new tags to
 clone a template element without the script code:
 
+* `archetype`: the HVML aliase of HTML `template`.
 * `iteration`: define an iteration.
 * `substitution` and `condition`: define conditional substitution.
 
@@ -148,31 +149,31 @@ For example:
 
         <body>
 
-            <template id="footer-cn">
+            <archetype id="footer-cn">
                 <p><a href="http://www.baidu.com">Baidu</a></p>
-            </template>
+            </archetype>
 
-            <template id="footer-tw">
+            <archetype id="footer-tw">
                 <p><a href="http://www.bing.com">Bing</a></p>
-            </template>
+            </archetype>
 
-            <template id="footer-def">
+            <archetype id="footer-def">
                 <p><a href="http://www.google.com">Google</a></p>
-            </template>
+            </archetype>
 
-            <template id="user-item">
+            <archetype id="user-item">
                 <li class="user-item" data-key="id" data-for="attribute::data-user-id">
                     <img data-key="avatar" data-for="attribute::src">
                     <span data-key="name" data-for="textContent"></span>
                 </li>
-            </template>
+            </archetype>
 
-            <template id="no-user">
+            <archetype id="no-user">
                 <li>
                     <img src="def-avatar.png" />
                     <p>Sign Up for the first user!</p>
                 </li>
-            </template>
+            </archetype>
 
             <header>
                 <h1>User List</h1>
@@ -180,15 +181,15 @@ For example:
 
             <main>
                 <ul>
-                    <iteration template="user-item" intent="users" alt="no-user" />
+                    <iteration archetype="user-item" intent="users" alt="no-user" />
                 </ul>
             </main>
 
             <footer class="footer">
                 <substitution intent="global">
-                    <condition template="footer-cn" data-key="locale" match-value="zh_CN" />
-                    <condition template="footer-tw" data-key="locale" match-value="zh_TW" />
-                    <condition template="footer-def" />
+                    <condition archetype="footer-cn" data-key="locale" match-value="zh_CN" />
+                    <condition archetype="footer-tw" data-key="locale" match-value="zh_TW" />
+                    <condition archetype="footer-def" />
                 </substitution>
             </footer>
         </body>
@@ -223,25 +224,25 @@ The following markup statements define the user list activity:
 
     <body>
 
-        <!-- define templates for future use -->
-        <template id="user-item">
+        <!-- define archetypes for future use -->
+        <archetype id="user-item">
             <li class="user-item" data-key="id" data-for="attribute::data-user-id">
                 <img data-key="avatar" data-for="attribute::src">
                 <span data-key="name" data-for="textContent"></span>
             </li>
-        </template>
+        </archetype>
 
-        <template id="footer-cn">
+        <archetype id="footer-cn">
             <p><a href="http://www.baidu.com">Baidu</a></p>
-        </template>
+        </archetype>
 
-        <template id="footer-tw">
+        <archetype id="footer-tw">
             <p><a href="http://www.bing.com">Bing</a></p>
-        </template>
+        </archetype>
 
-        <template id="footer-def">
+        <archetype id="footer-def">
             <p><a href="http://www.google.com">Google</a></p>
-        </template>
+        </archetype>
 
         <header>
             <h1 name="theHeader" content="$STRID_TITLE" class="panel-header"></h1>
@@ -249,15 +250,15 @@ The following markup statements define the user list activity:
 
         <main>
             <ul>
-                <iteration template="user-item" intent="users" />
+                <iteration archetype="user-item" intent="users" />
             </ul>
         </main>
 
         <footer class="footer">
             <substitution metadata="global">
-                <condition template="footer-cn"  data-key="locale" match-value="zh_CN">
-                <condition template="footer-tw"  data-key="locale" match-value="zh_TW">
-                <condition template="footer-def" default>
+                <condition archetype="footer-cn"  data-key="locale" match-value="zh_CN">
+                <condition archetype="footer-tw"  data-key="locale" match-value="zh_TW">
+                <condition archetype="footer-def" default>
             </substitution>
             <p content="$STRID_COPYING" class="footer-copying"></p>
         </footer>
@@ -418,7 +419,7 @@ we can define multiple view clients for one activity, and at the same time,
 only one view client can be kept active. The other view clients are virtual
 and invisible from the users.
 
-In a `view` or `template`, we use the standard sectioning and/or heading
+In a `view` or `archetype`, we use the standard sectioning and/or heading
 content tags of HTML5 to define the structure of the view:
 
 * `article`, `aside`, `nav`, `section`
@@ -457,11 +458,11 @@ Therefore, you can use the following HTML5 tags:
 1. `class`: A global HTML5 property, which specifies the class of the view.
 
 1. `name`: A global HTML5 property, which specifies the name of an app,
-an activity, a view, or a template, Generally, the value of this property
+an activity, a view, or a archetype, Generally, the value of this property
 will be a variable which you can refer to in your JavaScript or C++ code.
 
 1. `id`: A global HTML5 property, which specifies the identifier of an app,
-an activity, a view, or a template, Generally, the value of this property
+an activity, a view, or a archetype, Generally, the value of this property
 will be a variable which you can refer to in your JavaScript or C++ code.
 
 1. `content`: A global HVML property, which specifies the content of an
