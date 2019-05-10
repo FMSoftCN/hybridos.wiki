@@ -51,7 +51,7 @@ introduces [HybridOS View Markup Language] (HVML).
 
 ### Sandbox
 
-On device, HybridOS app runs in a Linux sandbox. For more information,
+On device, HybridOS app runs in Linux sandbox. For more information,
 please refer to [HybridOS Security Design].
 
 ### hBus
