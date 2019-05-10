@@ -56,14 +56,14 @@ HybridOS integrates the following components:
 
 ### Services
 
-The services in HybridOS are traditional ones like a Linux distribution. 
+The services in HybridOS are traditional ones like a Linux distribution.
 Of course, they are compact ones. If you are familiar with OpenWRT, you
 will find that some services are almost same ones of OpenWRT.
 
 However, HybridOS integrates some specialized services for IoT applications:
 
   * The HybridOS logging service. This service provide a general-purpose
-    logging infrastructure for IoT applications. Unlike a cloud server, 
+    logging infrastructure for IoT applications. Unlike a cloud server,
     this service stores log in a loop-buffer, and can feed the log via
     HTTP, CoAP, or MQTT, so a remote client can get the system log easily.
   * The HybridOS security service. This service acts a key role in HybridOS.
@@ -76,7 +76,7 @@ IoT devices, in most cases, operate more like a server. For example, an IoT devi
 may run a HTTP server. The user can visit the device via standard HTTP by using
 a web browser or an client app.
 
-Therefore, HybridOS integrates common networking servers on device side. However, 
+Therefore, HybridOS integrates common networking servers on device side. However,
 HybridOS provides a different architecture for the implementation of the servers.
 Any HybridOS app or service can act as a real service provider of the
 server. On the other hand, a web server such as Apache/Nginx, which runs in the
@@ -85,8 +85,8 @@ cloud, does not provide this mechanism for developers.
 Generally, you (the developer) can write an app or a service to connect to the
 HybridOS Servers via a specific Unix socket and act as the real service provider.
 The server handles the protocol details and passes the requests from a client
-to a specific app or service, which has registered as a service provider at a 
-specific endpoint (a namespace actually). If the app or the service returns the 
+to a specific app or service, which has registered as a service provider at a
+specific endpoint (a namespace actually). If the app or the service returns the
 responses to the server, the server passes them to the remote client.
 
 In this way, you do not need to write or run a complex HTTP server or a WebSocket
@@ -105,16 +105,16 @@ However, unlike Apache or Nginx, these HybridOS servers are not designed for
 large concurrency. But, security is our number one priority when designing
 these servers.
 
-Therefore, we introduce an universal security service to check the validity 
+Therefore, we introduce an universal security service to check the validity
 and compliance for each connect request.
 
 #### HybridOS WebSocket Server
 
-HybridOS WebSocket Server is an general-purpose implementation of WebSocket server. 
+HybridOS WebSocket Server is an general-purpose implementation of WebSocket server.
 Your app or service can connect to the server via Unix Socket, and exchange the data
-with the remote clients. 
+with the remote clients.
 
-The HybridOS WebSocket Server can 
+The HybridOS WebSocket Server can
 
   * act as a remote display of HybridOS app. The user can interact with a HybridOS app
     in a HTML5 browser, but the HybridOS app is running in the device actually.
@@ -123,9 +123,9 @@ The HybridOS WebSocket Server can
 
 #### HybridOS HTTP Server
 
-HybridOS HTTP Server is a simple implementation of HTTP 2.0. Your app or service can 
+HybridOS HTTP Server is a simple implementation of HTTP 2.0. Your app or service can
 register as a request responder at a specific endpoint. All requests sent to
-the endpoint will be passed by the server to your app or service. 
+the endpoint will be passed by the server to your app or service.
 
 The HybridOS HTTP Server can
 
@@ -205,7 +205,7 @@ standalone app for a specific client platform.
 
 ### JS libraries for HTML5 web browser
 
-It is possible to embed a HybridOS app in a HTML5 webpage. To run the
+It is possible to run a HybridOS app in a HTML5 webpage. To run the
 HybridOS app in a web browser, you need to import the HybridOS JavaScript
 libraries and the CSS files.
 
@@ -224,10 +224,10 @@ computing environment by providing some new cloud services.
   * Device certification and registration. This service can judge whether
     a specific device is genuine or not, and provides the registration
     and active statistics of the devices.
-  * Online firmware upgrade. This service provides CDN distribution, 
+  * Online firmware upgrade. This service provides CDN distribution,
     download, and upgrade of the firmware for your device.
-  * Online upgrade of an app or service. This service provides the 
-    online upgrade of a HybridOS app or service. It is somehow 
+  * Online upgrade of an app or service. This service provides the
+    online upgrade of a HybridOS app or service. It is somehow
     similar to the app store of smartphone.
   * MQTT service. This service providing a ready-to-use MQTT server.
   * Identity authentication service. This service provides
@@ -235,7 +235,7 @@ computing environment by providing some new cloud services.
     It can also verify that an access request from an client to a centain
     device is validity.
 
-In fact, some cloud services listed above are already very common on 
+In fact, some cloud services listed above are already very common on
 smartphones. But they are basically provided by the smartphone
 manufacturers and are not open. By using the services provided by HybridOS,
 developers can easily implement these features for their IoT applications
@@ -261,5 +261,4 @@ In the future, we will provide serverless computing on the cloud side.
 [HybridOS Security Design]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Security-Design
 [HybridOS Device Simulation Environment]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Device-Simulation-Environment
 [HybridOS Code and Development Convention]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Code-and-Development-Convention
-
 

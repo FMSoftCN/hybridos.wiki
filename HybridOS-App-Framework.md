@@ -18,20 +18,19 @@ Only a new app framework can define a new operating system.
 Per a HybridOS app, because it can run on device side and client side,
 the app framework should be platform independent.
 
-Generally, a HybridOS app consists zero, one, or multiple activities,
-and one or multiple request responders.
+Generally, a HybridOS app consists of zero, one, or multiple activities,
+and zero, one, or multiple request responders. But a HybridOS app
+at least consists of one activity or one request responder.
 
-An activity is a screen or a page visible to the end user, the user
-can interact with the app to complete some tasks.
+An activity shows a rendered content page to the end user, the user
+interacts with the app to complete some tasks.
 
-A request responder feeds the real result data for different system
-services or requests from network or other HybridOS apps.
-
-### Goals
+A request responder executes a request and feeds the result data to
+various system services or requests from network and other HybridOS apps.
 
 The app framework should hide the details of the different runtime
 platforms. For example, on a platform that supports multiple processes,
-a service request responder of an HybridOS App may run in a
+a request responder of an HybridOS App may run in a
 separate process on that platform, but on a platform that supports
 only multithreading, the reqeust responder may run in a thread.
 
@@ -39,19 +38,27 @@ The app framework should hide the details of the different application
 protocols, so the app can use one reqeust responder to serve a request
 in different protocols, for example, HTTP, WebSocket, or MQTT.
 
-In order to achieve the above goals, we use a data bus mechanism,
+In order to achieve the above goals, we use data bus as an infrastructure,
 which interchanges the data between different activities and services
-in JSON format, and we use URLs to locate the resource, regardless
-a service is running in the same process, other process.
+in JSON format, and we use URIs to determine the identitie of an activity
+or a ervice, regardless it is running in the same process, other process,
+or other device or client.
 
 For an app which interacts with users with a display, the framework
-introduce [HybridOS View Markup Language] (HVML).
+introduces [HybridOS View Markup Language] (HVML).
 
-## hBus
+## Infrastructure
+
+### Sandbox
+
+On device, HybridOS app runs in a Linux sandbox. For more information,
+please refer to [HybridOS Security Design].
+
+### hBus
 
 TBC...
 
-### Universal Resource Location
+### Universal Resource Identifier
 
 TBC...
 
