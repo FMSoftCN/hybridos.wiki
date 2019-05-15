@@ -18,7 +18,7 @@ than just a traditional operating system for a stand-alone hardware environment.
 
 HybridOS not only runs on smart IoT devices to support application development
 on devices, but also provides programming interfaces for the cloud and the clients.
-It tries to give the developers a new complete software stack and protocol stack 
+It tries to give the developers a new complete software stack and protocol stack
 from devices to the cloud and the clients.
 
 In this document, we describe the architecture and the key components of HybridOS,
@@ -54,13 +54,13 @@ HybridOS integrates the following components:
     * MQTT Broker
     * ...
 
-### Services
+### Daemons
 
-The services in HybridOS are traditional ones like a Linux distribution.
+The daemons in HybridOS are traditional ones like a Linux distribution.
 Of course, they are compact ones. If you are familiar with OpenWRT, you
-will find that some services are almost same ones of OpenWRT.
+will find that some daemons are almost same ones of OpenWRT.
 
-However, HybridOS integrates some specialized services for IoT applications:
+However, HybridOS integrates some specialized daemons for IoT applications:
 
   * The HybridOS logging service. This service provide a general-purpose
     logging infrastructure for IoT applications. Unlike a cloud server,
@@ -68,7 +68,7 @@ However, HybridOS integrates some specialized services for IoT applications:
     HTTP, CoAP, or MQTT, so a remote client can get the system log easily.
   * The HybridOS security service. This service acts a key role in HybridOS.
     This service provides the central access control mechanisms for other
-    services and/or servers.
+    daemons and/or servers.
 
 ### Servers
 
@@ -194,7 +194,7 @@ The following chart shows the software diagram of HybridOS on device-side:
 
 As shown in the diagram, HybridOS provides two API sets:
 
-1. Use [HybridOS Foundation Class Library], `HFCL` for short, to write
+1. Use [HybridOS Foundation Class Library] (`HFCL` for short), to write
 an HybridOS app in C++ language, either the activities or the services,
 when your device has a low hardware configuration.
 1. Use hybrid.js to develop your HybridOS app in JavaScript language,
@@ -212,7 +212,7 @@ system for HybridOS.
 
 1. [hiWebKit], a WebKit derivative, provides support for
 [HybridOS View Markup Language], as well as the popular Web standards
-and specifications suc as HTML 5.x and CSS 3.
+and specifications such as HTML 5.x and CSS 3.
 
 1. [HybridOS Foundation Class Library] provides APIs to create and manage
 resources, activities, services for your HybridOS apps, also provides
