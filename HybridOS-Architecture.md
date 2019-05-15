@@ -169,28 +169,24 @@ running in the device, or a constrained node which connected to the device.
 
 The following chart shows the software diagram of HybridOS on device-side:
 
-    --------------------------------------------
-    |               HybridOS Apps               |
-    --------------------------------------------
-    |        HFCL     |        hybird.js        |           hybrid.js is optional
-    |      hiWebKit   |   V8 JavaScript engine  |           V8 is optional
-    --------------------------------------------
-    |   MiniGUI, Sqlite, Cairo, EGL, OpenGLES2  |
-    |   FreeType, HarfBuzz, LibXml2, LibSoup,   |           High-level Infrastructure libraries
-    |           LibPNG, LibJPEG, ...            |
-    --------------------------------------------
-    |  Standard servers or customized servers   |
-    --------------------------------------------
-    |      Python 3 runtime environment         |
-    --------------------------------------------
-    |             HybridOS daemons              |
-    --------------------------------------------
-    |          LibZ, CURL, LibGcrypt, ...       |           Low-level infrastructure libraries
-    |        HAL, C/C++ standard libraries      |           HAL: Hardware abstract layer
-     -------------------------------------------
-    |               Kernel/Drivers              |           Linux kernel and drivers
-     -------------------------------------------
-
+    ------------------------------------------------
+    |                  HybridOS Apps                |
+    ------------------------------------------------
+    |          HFCL       |        hybird.js        |____       hybrid.js is optional
+    |        hiWebKit     |   V8 JavaScript engine  |    |      V8 is optional
+    ------------------------------------------------     |
+    |  MiniGUI, Sqlite,       |  HybridOS servers   |____|
+    |  Cairo, EGL, OpenGLES2, ----------------------     | hBUS
+    |  FreeType, HarfBuzz,    | Python 3 runtime    |    |
+    |  LibPNG, LibJPEG, ...   |    environment      |    |
+    ------------------------------------------------     |
+    |             HybridOS daemons                  |____|
+    ------------------------------------------------      
+    |          LibZ, CURL, LibGcrypt, ...           |           Low-level infrastructure libraries
+    |        HAL, C/C++ standard libraries          |           HAL: Hardware abstract layer
+     -----------------------------------------------
+    |               Kernel/Drivers                  |           Linux kernel and drivers
+     -----------------------------------------------
 
 As shown in the diagram, HybridOS provides two API sets:
 
@@ -216,17 +212,17 @@ and specifications such as HTML 5.x and CSS 3.
 
 1. [HybridOS Foundation Class Library] provides APIs to create and manage
 resources, activities, services for your HybridOS apps, also provides
-support for the various view types and system dialogs defined by HVML.
+support for the various view types defined by HVML.
 
 1. hybrid.js provides APIs for the JavaScript edition of one HybridOS app,
-to create and manage resource, activties, and services of them.
+to create and manage resource, activities, and services of it.
 
 ## Client Side
 
 On the client side, HybridOS provides the developers with some convenience,
 making it easy to run the HybridOS app on various client platforms.
 
-The key is `hiWebKit`. You know that [WebKit] can run on many platforms,
+The key is [hiWebKit]. You know that [WebKit] can run on many platforms,
 including macOS, Windows, iOS, Linux+GTK, and so on. As a derivative of
 WebKit, hiWebKit inherits the feature. Therefore, HybridOS apps can
 run on many client sides.
@@ -258,7 +254,7 @@ computing environment by providing some new cloud services.
   * MQTT service. This service providing a ready-to-use MQTT server.
   * Identity authentication service. This service provides
     a security implementation to bind a HybridOS device with a client app.
-    It can also verify that an access request from an client to a centain
+    It can also verify that an access request from an client to a certain
     device is validity.
 
 In fact, some cloud services listed above are already very common on
