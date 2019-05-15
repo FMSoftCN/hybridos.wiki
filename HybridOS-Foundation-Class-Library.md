@@ -363,7 +363,7 @@ by yourself (in separated files):
             ...
     }
 
-_The above words are deprecated..._
+_...The above words are deprecated._
 
 [Beijing FMSoft Technologies Co., Ltd.]: https://www.fmsoft.cn
 [FMSoft Technologies]: https://www.fmsoft.cn

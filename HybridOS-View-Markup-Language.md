@@ -543,7 +543,7 @@ It is possible to embed a HybridOS app into an existed HTML5 page:
 
 Note that we import `hybridos.css` and `hybridos.js` in the head of the HTML5 page.
 
-_The above words are deprecated..._
+_...The above words are deprecated._
 
 [Beijing FMSoft Technologies Co., Ltd.]: https://www.fmsoft.cn
 [FMSoft Technologies]: https://www.fmsoft.cn
