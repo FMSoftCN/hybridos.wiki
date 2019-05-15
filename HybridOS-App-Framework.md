@@ -1,6 +1,6 @@
 # HybridOS App Framework
 
-HybridOS Specification 0001  
+HybridOS Specification 01-A  
 Author: Vincent Wei  
 Category: App Framework  
 Date: November 2018  

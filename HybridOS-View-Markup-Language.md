@@ -1,6 +1,6 @@
 # HybridOS View Markup Language
 
-HybridOS Specification 0001-A  
+HybridOS Specification 01-B  
 Author: Vincent Wei  
 Category: App Framework  
 Date: November 2018  

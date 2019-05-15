@@ -1,6 +1,6 @@
 # HybridOS Architecture
 
-HybridOS Specification 0000  
+HybridOS Specification No. 00  
 Author: Vincent Wei  
 Category: System Architecture  
 Date: November 2018  
@@ -8,7 +8,7 @@ Status: Proposal
 
 *Copyright Notice*
 
-Copyright (C) 2018 [FMSoft Technologies]  
+Copyright (C) 2018, 2019 [FMSoft Technologies]  
 All Rights Reserved.
 
 ## Introduction
@@ -39,12 +39,12 @@ HybridOS integrates the following components:
 1. General system services such as
     * procd
     * ntpd
-    * h-uBUS (The HybridOS variant of uBus)
-    * h-usbd (The HybridOS USB Device Monitoring Daemon)
-    * h-netifd (The HybridOS Network Interface Daemon)
-    * h-xinetd (The HybridOS variant of xinetd)
-    * h-logged (the HybridOS logging service)
-    * h-securityd (the HybridOS security service)
+    * hBUS (The HybridOS variant of uBus)
+    * hUSBd (The HybridOS USB Device Monitoring Daemon)
+    * hNetifd (The HybridOS Network Interface Daemon)
+    * hXinetd (The HybridOS variant of xinetd)
+    * hLogged (the HybridOS logging service)
+    * hSecurityd (the HybridOS security service)
     * ...
 1. HybridOS servers such as
     * WebSocket Server
@@ -165,56 +165,82 @@ which runs on cloud. In this way, client apps which runs on desktop computers,
 smart phones, or tablets can exchange data via MQTT with an app or a service
 running in the device, or a constrained node which connected to the device.
 
-### Libraries
+### System Software Diagram
 
-In addition to the standard glibc, HybridOS integrates the following libraries:
+The following chart shows the software diagram of HybridOS on device-side:
 
-1. Common libraries, such as LibXML2, libZ, LibPNG, LibJPEG, ...
-1. Berkeley DB
-1. SQLite
-1. FreeType
-1. MiniGUI
-1. CURL
-1. Python 3 runtime environment
-1. V8 Engine
-1. HFCL ([HybridOS Foundation Class Library])
-1. HybridOS App runtime environment ([HybridOS App Framework])
-1. ...
+    --------------------------------------------
+    |               HybridOS Apps               |
+    --------------------------------------------
+    |        HFCL     |        hybird.js        |           hybrid.js is optional
+    |      hiWebKit   |   V8 JavaScript engine  |           V8 is optional
+    --------------------------------------------
+    |   MiniGUI, Sqlite, Cairo, EGL, OpenGLES2  |
+    |   FreeType, HarfBuzz, LibXml2, LibSoup,   |           High-level Infrastructure libraries
+    |           LibPNG, LibJPEG, ...            |
+    --------------------------------------------
+    |  Standard servers or customized servers   |
+    --------------------------------------------
+    |      Python 3 runtime environment         |
+    --------------------------------------------
+    |             HybridOS daemons              |
+    --------------------------------------------
+    |          LibZ, CURL, LibGcrypt, ...       |           Low-level infrastructure libraries
+    |        HAL, C/C++ standard libraries      |           HAL: Hardware abstract layer
+     -------------------------------------------
+    |               Kernel/Drivers              |           Linux kernel and drivers
+     -------------------------------------------
+
+
+As shown in the diagram, HybridOS provides two API sets:
+
+1. Use [HybridOS Foundation Class Library], `HFCL` for short, to write
+an HybridOS app in C++ language, either the activities or the services,
+when your device has a low hardware configuration.
+1. Use hybrid.js to develop your HybridOS app in JavaScript language,
+either the activities or the services, when your device has a high hardware
+configuration.
+
+In addition to the standard C/C++ libraries, HybridOS integrates many
+mature open-source libraries as the infrastructure, for example,
+MiniGUI, FreeType, HarfBuzz, SQLite, V8 JS engine, and so on.
+
+The following components act key roles in HybridOS for device-side:
+
+1. MiniGUI, provide a light-weight windowing and graphics user interface
+system for HybridOS.
+
+1. `hiWebKit`, a WebKit derivative, provides support for
+[HybridOS View Markup Language], as well as the popular Web standards
+and specifications suc as HTML 5.x and CSS 3.
+
+1. [HybridOS Foundation Class Library] provides APIs to create and manage
+resources, activities, services for your HybridOS apps, also provides
+support for the various view types and system dialogs defined by HVML.
+
+1. hybrid.js provides APIs for the JavaScript edition of one HybridOS app,
+to create and manage resource, activties, and services of them.
 
 ## Client Side
 
-On the client side, HybridOS provides the developers with some convenience, 
+On the client side, HybridOS provides the developers with some convenience,
 making it easy to run the HybridOS app on various client platforms.
+
+The key is `hiWebKit`. You know that [WebKit] can run on many platforms,
+including macOS, Windows, iOS, Linux+GTK, and so on. As a derivative of
+WebKit, hiWebKit inherits the feature. Therefore, HybridOS apps can
+run on many client sides.
 
 In other words, it is possible to write an app by using the universal
 HybridOS API for IoT devices and various clients at the same.
 
-For more information, please refer to [HybridOS App Framework].
-
-### HybridOS app engine
-
-HybridOS app engine (`HAE` for short) can runs on various client platforms,
-including Android, iOS, Windows, and Linux.
-
-HAE is a user agent of HVML (HybridOS View Markup Language). It contains
-the V8 JavaScript engine and the HVML/CSS parser and renderer.
+HybridOS app engine (`HAE` for short) is a wrapper of HFCL and hiWebKit,
+which is a user agent of HVML (HybridOS View Markup Language) and
+HTML 5 as well.
 
 The developer can directly run a HybridOS app in HAE, just like visiting
 a webpage in a web browser. Or you can wrap the app with HAE SDK as a
 standalone app for a specific client platform.
-
-### JS libraries for HTML5 web browser
-
-It is possible to run a HybridOS app in a HTML5 webpage. To run the
-HybridOS app in a web browser, you need to import the HybridOS JavaScript
-libraries and the CSS files.
-
-The JS libraries including:
-
-  * hybrid.js: The core JavaScript library which parses HVML.
-  * hybrid.css: The core CSS which defines the default style of HVML.
-  * mqtt.js: The JavaScript library for MQTT client.
-  * coap.js: The JavaScript library for CoAP client.
 
 ## Cloud Side
 
@@ -257,8 +283,10 @@ In the future, we will provide serverless computing on the cloud side.
 [HybridOS Architecture]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Architecture
 [HybridOS App Framework]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-App-Framework
 [HybridOS View Markup Language]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
+[hiWebKit]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
 [HybridOS Foundation Class Library]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Foundation-Class-Library
 [HybridOS Security Design]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Security-Design
 [HybridOS Device Simulation Environment]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Device-Simulation-Environment
 [HybridOS Code and Development Convention]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Code-and-Development-Convention
 
+[WebKit]: https://webkit.org
