@@ -1,4 +1,4 @@
-HybridOS Specification No. 0000  
+HybridOS Specification No. 01-C  
 Author: Vincent Wei  
 Category: System Architecture  
 Date: May 2019  
