@@ -1,6 +1,6 @@
 # HybridOS Foundation Class Library
 
-HybridOS Specification 0002  
+HybridOS Specification 01-C  
 Author: Vincent Wei  
 Category: App Framework  
 Date: November 2018  
@@ -17,34 +17,51 @@ HFCL (HybridOS Foundation Class Library) is a C++ class library. It is derived
 from mGNGUX, a C++ library for MiniGUI. mGNGUX had been used as the foundation
 of two MMI (man-machine interface) solutions for feature phones.
 
-mGNGUX introduced a new framework for feature phone, and borrowed some concepts
-from other operating system (especially Android). mGNGUX also provided a new set
-of controls/widgets in C++ classes. These classes construct the view hierarchy
-of mGNGUX app framework.
+mGNGUX introduced a new MMI framework for feature phone, and borrowed some
+concepts from other operating system (especially Android). mGNGUX also
+provided a new set of controls/widgets in C++ classes. These classes construct
+the view hierarchy of mGNGUX app framework.
 
 The most important feature of mGNGUX is it introduced a new way to define
 the UI elements, including resource, views, and menus. And we can easily define
 the maps of views to C++ class member variables. Indeed, the UI definition files
-are C++ source files, but we wrote them in pre-defined C++ macros. This method
-makes there is no any performance loss when the program loads the UI elements.
-At the same time, we get a good separation of the data (UI resource) and the code
-(the application logics).
+are C++ source files, but we wrote them in pre-defined C++ macros.
 
-However, there are some disadvantages in the design of mGNGUX, such as it does
-not use a style definition method like CSS, some design are specific to feature
-phone, there is no support for touch panel, and so on.
+However, mGNGUX still uses the traditional widget-based programming mechanism,
+which does not provide a good solution for decoupling relationship among
+data, interaction, and rendering.
 
-So we design HFCL, as the successor of mGNGUX.
+Therefore, as introduced in [HybridOS Architecture], we use [HybrdOS View Markup
+Language] and [hiWebKit] to support HVML and render the activities.
 
-The key features of HFCL are follow:
+HFCL implements the view types for HVML and help the developer to create and
+manage resources, activities, and services for HybrdiOS apps. The key features
+of HFCL are follow:
 
-* It acts as the framework for HybridOS native app.
-* It provides a complete set of rich views with support for Style Sheet.
-* It is the foundation of Hybrid Engine.
-* It is cross multiple windowing platforms including MiniGUI, Windows, macOS,
-  Gtk+, and others.
+* It acts as the framework for the C++ edition of your HybridOS app.
 
-## Define UI resource
+* It manages the resource (images, fonts, l10n text, CSS definitions,
+and others assets) for your app. On device, these assets are loaded from disk
+or embedded directly into the program image. HFCL provides a universal
+way to manage the assets.
+
+* It manages the activites and the services of your app. You can launch
+an activity and pass an intent to it.
+
+* It provides a complete set of views which is conformed HVML specification.
+
+* It provides the standard DOM interfaces for your app to manipulate the DOM
+tree, including the nodes, the content, the style, and the attributes of them.
+
+* It is the foundation of Hybrid App Engine.
+
+## Resource Assets
+
+### In Separate Files
+
+TBC...
+
+### In Code
 
 HFCL uses pre-defined C++ macros to define the UI resource. For our user list sample,
 the UI resource file will be like:
@@ -149,7 +166,7 @@ the UI resource file will be like:
 
     end_app
 
-This file (assume named `firstsample.res.inc") will be pre-compiled by 
+This file (assume named `firstsample.res.inc") will be pre-compiled by
 your C++ compiler in a magic way:
 
 * In a C++ header file, include the resource file in the following way
@@ -186,8 +203,6 @@ the HVML tags. Thus, if you have to use C++ to write your device app
 because the poor hardware performance, you can easily keep up your C++
 code with the JavaScript code.
 
-## Style Sheet
-
 If you have some expirience with HTML and CSS, you will easily get the
 the define the style sheet of views with the same manner of CSS. For example,
 the style sheet of the user name corresponds to the following CSS definition:
@@ -222,7 +237,7 @@ the way:
         ...
     end_view
 
-### Translate HVML and CSS
+### Translate HTML/HVML and CSS into C++ Code
 
 It will be a trouble if we write the style sheets and views by hand in the way
 above. So we introduce a interpreting tool which can translate the HVML tags
@@ -230,7 +245,32 @@ and CSS into the HFCL resource source files.
 
 This tool is called `hfclify`, and it will be written in Python.
 
-### Change the style sheet on the fly
+### L10N of Text
+
+For the L10N (localization) text, HFCL provides two ways:
+
+1. Using .mo files of GNU gettext.
+1. Using identifiers instead of text as GNU `gettext` does.
+
+The interpreter `hfclify` can generate the C++ L10N translation
+source files for the app according to the L10N translation file specified
+in the assets section of the app.
+
+The identifiers referred as `STRID_TITLE` or `STRID_COPYING` will be
+defined as C++ macros, and the translation text can be zipped by
+using `zlib`.
+
+### Assets Management
+
+Not like HVML apps, the link of an asset (e.g., an image file) defined in
+a HFCL app is handled as a reference key first. We can integrate the assets
+data into the executable image of your app. We call them as in-core resource.
+If HFCL could not load a specific asset from the in-core resource, it will
+try to load if from the URL specified in the `begin_assets` section.
+
+In this way, HFCL will provide a maximal flexibility for the app developers.
+
+## Activity and Intent
 
 If you want to change the style sheet of one view on the fly, you can call
 one of the following APIs of HFCL:
@@ -239,7 +279,46 @@ one of the following APIs of HFCL:
     view->useStyleSheet (HFCL_STYLE_SET_NAME (firstSample, focusItem));
     view->setStyleProperty (HCFL_STYLE_COLOR, Color::WHITE);
 
-### View template
+Note that the resource source file can not reflect all details in your
+HVML tags. You need to write the interaction code in your C++ source
+file. For example, in HVML tags, you can define the iteration of
+an item from a template view by using the property `hbd-iterate-by`,
+but in HFCL, we can not do this for you. You need to initialize the
+list view in your implementation classes manually.
+
+When you re-generate the resource source file from HVML tags,
+because the real implemenations are seperated from the
+resource source files, the translator will not override your own code.
+
+## Customized View
+
+## Service
+
+## Components of HFCL
+
+The components of HFCL are classified into the folllowing categories:
+
+1. Activity management
+    * Resource management
+    * Define customized HVML view types
+    * Activity and intent
+    * Animation and transition
+
+1. Service management
+    * WebSocket responder
+    * HTTP responder
+    * MQTT service provider
+    * ...
+
+1. System classes
+    * hBus event and task management
+    * SQLite queries
+    * JSON data
+    * Async task management
+
+------
+
+_The below words are deprecated..._
 
 In HFCL, a view template is defined as a derived class of one standard view,
 as shown in the sample:
@@ -282,82 +361,24 @@ by yourself (in separated files):
         private:
             ...
     }
+
+_The above words are deprecated..._
 ----
-
-Note that the resource source file can not reflect all details in your
-HVML tags. You need to write the interaction code in your C++ source
-file. For example, in HVML tags, you can define the iteration of
-an item from a template view by using the property `hbd-iterate-by`,
-but in HFCL, we can not do this for you. You need to initialize the
-list view in your implementation classes manually.
-
-When you re-generate the resource source file from HVML tags,
-because the real implemenations are seperated from the
-resource source files, the translator will not override your own code.
-
-## Assets management
-
-Not like HVML apps, the link of an asset (e.g., an image file) defined in
-a HFCL app is handled as a reference key first. We can integrate the assets
-data into the executable image of your app. We call them as in-core resource.
-If HFCL could not load a specific asset from the in-core resource, it will
-try to load if from the URL specified in the `begin_assets` section.
-
-In this way, HFCL will provide a maximal flexibility for the app developers.
-
-## L10N
-
-For the L10N (localization) text, HFCL uses identifiers instead of text
-as GNU `gettext` does.
-
-The interpreter `hfclify` can generate the C++ L10N translation
-source files for the app according to the L10N translation file specified
-in the assets section of the app.
-
-The identifiers referred as `STRID_TITLE` or `STRID_COPYING` will be
-defined as C++ macros, and the translation text can be zipped by
-using `zlib`.
-
-## Components of HFCL
-
-The components of HFCL are classified into the folllowing categories:
-
-1. Basic utility classes
-    * The simplified implementation of string, list, vector, and map.
-      You can also configure HFCL to use the STL (standard template library).
-    * The common classes: Object, Event, EventListner, Date, Time, UrlParser, and so on.
-
-1. System classes
-    * File and filesystem
-    * SQLite queries
-    * Key-value queries
-    * hBus event and task management
-    * Async task management
-    * Peripheral management
-
-1. Networking classes
-    * WebSocket responder
-    * HTTP responder
-    * MQTT service provider
-    * ...
-
-1. App framework
-    * Graphics
-    * Resource management
-    * Style sheets
-    * View hierarchy
-    * Activity and intent
-    * Animation and transition
-
 
 [Beijing FMSoft Technologies Co., Ltd.]: https://www.fmsoft.cn
 [FMSoft Technologies]: https://www.fmsoft.cn
 [HybridOS Official Site]: https://hybrid.fmsoft.cn
 
+[MiniGUI]: http:/www.minigui.com
+[WebKit]: https://webkit.org
+[HTML 5.3]: https://www.w3.org/TR/html53/
+
 [HybridOS Architecture]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Architecture
 [HybridOS App Framework]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-App-Framework
 [HybridOS View Markup Language]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
+[hiWebKit]: https://github.com/FMSoftCN/hybridos/wiki/hiWebKit:-An-WebKit-Derivative-for-HybridOS
 [HybridOS Foundation Class Library]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Foundation-Class-Library
 [HybridOS Security Design]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Security-Design
 [HybridOS Device Simulation Environment]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Device-Simulation-Environment
 [HybridOS Code and Development Convention]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Code-and-Development-Convention
+

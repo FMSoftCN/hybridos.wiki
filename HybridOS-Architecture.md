@@ -210,7 +210,7 @@ The following components act key roles in HybridOS for device-side:
 1. MiniGUI, provide a light-weight windowing and graphics user interface
 system for HybridOS.
 
-1. `hiWebKit`, a WebKit derivative, provides support for
+1. [hiWebKit], a WebKit derivative, provides support for
 [HybridOS View Markup Language], as well as the popular Web standards
 and specifications suc as HTML 5.x and CSS 3.
 
@@ -280,13 +280,16 @@ In the future, we will provide serverless computing on the cloud side.
 [FMSoft Technologies]: https://www.fmsoft.cn
 [HybridOS Official Site]: https://hybrid.fmsoft.cn
 
+[MiniGUI]: http:/www.minigui.com
+[WebKit]: https://webkit.org
+[HTML 5.3]: https://www.w3.org/TR/html53/
+
 [HybridOS Architecture]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Architecture
 [HybridOS App Framework]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-App-Framework
 [HybridOS View Markup Language]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
-[hiWebKit]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
+[hiWebKit]: https://github.com/FMSoftCN/hybridos/wiki/hiWebKit:-An-WebKit-Derivative-for-HybridOS
 [HybridOS Foundation Class Library]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Foundation-Class-Library
 [HybridOS Security Design]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Security-Design
 [HybridOS Device Simulation Environment]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Device-Simulation-Environment
 [HybridOS Code and Development Convention]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Code-and-Development-Convention
 
-[WebKit]: https://webkit.org
