@@ -338,6 +338,7 @@ in the resource header file, just a simply subclass of ItemView:
     }
 
 ----
+
 The `UserItemView` will be defined by the macro as an interface class
 in the resource header file. You should define the implemetation class
 by yourself (in separated files):
@@ -363,7 +364,6 @@ by yourself (in separated files):
     }
 
 _The above words are deprecated..._
-----
 
 [Beijing FMSoft Technologies Co., Ltd.]: https://www.fmsoft.cn
 [FMSoft Technologies]: https://www.fmsoft.cn
