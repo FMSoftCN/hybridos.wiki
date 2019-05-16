@@ -1,5 +1,5 @@
 HybridOS Specification 01-D  
-Topic: hBus
+Topic: hiBus
 Author: Vincent Wei  
 Category: App Framework  
 Date: November 2018  
