@@ -6,6 +6,7 @@ This Wiki contains the design documents and specifications of HybridOS:
 * [HybridOS App Framework]
 * [HybridOS View Markup Language]
 * [hiWebKit]
+* [hiBus]
 * [HybridOS Foundation Class Library]
 * [HybridOS Security Design]
 * [HybridOS Device Simulation Environment]
