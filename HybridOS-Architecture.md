@@ -39,12 +39,12 @@ HybridOS integrates the following components:
 1. General system services such as
     * procd
     * ntpd
-    * hBUS (The HybridOS variant of uBus)
-    * hUSBd (The HybridOS USB Device Monitoring Daemon)
-    * hNetifd (The HybridOS Network Interface Daemon)
-    * hXinetd (The HybridOS variant of xinetd)
-    * hLogged (the HybridOS logging service)
-    * hSecurityd (the HybridOS security service)
+    * hiBus (The HybridOS variant of uBus)
+    * hiUsbd (The HybridOS USB Device Monitoring Daemon)
+    * hiNetifd (The HybridOS Network Interface Daemon)
+    * hiXinetd (The HybridOS variant of xinetd)
+    * hiLogged (the HybridOS logging service)
+    * hiSecurityd (the HybridOS security service)
     * ...
 1. HybridOS servers such as
     * WebSocket Server
@@ -178,7 +178,7 @@ The following chart shows the software diagram of HybridOS on device-side:
     |        hiWebKit     |   V8 JavaScript engine  |    |  (V8 is optional)
     ------------------------------------------------     |
     |  MiniGUI, Sqlite,       |  HybridOS servers   |    |
-    |  Cairo, EGL, OpenGLES2, ----------------------     | hBUS
+    |  Cairo, EGL, OpenGLES2, ----------------------     | hiBus
     |  FreeType, HarfBuzz,    | Python 3 runtime    |    |
     |  LibPNG, LibJPEG, ...   |    environment      |    |
     ------------------------------------------------     |
