@@ -21,8 +21,6 @@ As an extension of famous WebKit, hiWebKit will support HVML and HTML
 at the same time. Therefore, hiWebKit not only supports HVML, but also is
 a great web engine.
 
-For more information, please refer to [HybridOS View Markup Language].
-
 ## Main Development Work
 
 1. The MiniGUI port of WebKit. Indeed, [FMSoft Technologies] had been developed
@@ -49,9 +47,7 @@ used to describe the interfaces of DOM.
 * [CSS 2.2]: Read this spec to understand the basic concepts of CSS. Recommend
 that to read some specifications of CSS Level 3 to know the key features of CSS 3,
 for example, [CSS Box Model Module Level 3]. For all specifications or drafts
-of CSS, you can refer to:
-
-https://drafts.csswg.org/
+of CSS, you can refer to https://drafts.csswg.org/.
 
 [Beijing FMSoft Technologies Co., Ltd.]: https://www.fmsoft.cn
 [FMSoft Technologies]: https://www.fmsoft.cn
