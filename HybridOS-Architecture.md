@@ -214,7 +214,7 @@ system for HybridOS.
 and specifications such as HTML 5.x and CSS 3.
 
 1. [HybridOS Foundation Class Library] provides APIs to create and manage
-resources, activities, services for your HybridOS apps, also provides
+resource, activities, services for your HybridOS apps, also provides
 support for customizing the view type defined by HVML.
 
 1. hybrid.js provides APIs for the JavaScript edition of one HybridOS app,

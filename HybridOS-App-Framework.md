@@ -47,32 +47,54 @@ or other device or client.
 For an app which interacts with users with a display, the framework
 introduces [HybridOS View Markup Language] (HVML).
 
-## Infrastructure
-
-### Sandbox
-
-On device, HybridOS app runs in Linux sandbox. For more information,
-please refer to [HybridOS Security Design].
-
-### hBus
-
-TBC...
-
-### Universal Resource Identifier
-
-TBC...
-
 ## Activity and Intent
 
-TBC...
+## Service
 
-## Service Responder
-
-TBC...
+### Request Responder
 
 ### Representation of Response Data
 
-TBC...
+## Assets
+
+## Interacting with System Daemons
+
+## References
+
+### Sandbox
+
+On device, HybridOS app runs in Linux sandbox.
+
+For more information, please refer to [HybridOS Security Design].
+
+### hBus
+
+hBus provides a secure data bus mechanism for communication between
+different modules of the system. One HybridOS app can send commands to
+the specified server via hBus, the server returns the execution result,
+or HybridOS can listen for certain types of events, and the underlying
+server or daemon sends events to the app via uBus.
+
+For more information, please refer to [hBus].
+
+### hiWebKit
+
+[hiWebKit], a WebKit derivative, provides support for
+[HybridOS View Markup Language], as well as the popular Web standards
+and specifications such as HTML 5.x and CSS 3.
+
+### HFCL
+
+[HybridOS Foundation Class Library] provides APIs to create and manage
+resource, activities, services for your HybridOS apps, also provides
+support for customizing the view type defined by HVML.
+
+### hybrid.js
+
+hybrid.js provides APIs for the JavaScript edition of one HybridOS app,
+to create and manage resource, activities, and services of it.
+
+For more information, please refer to [hybrid.js].
 
 
 [Beijing FMSoft Technologies Co., Ltd.]: https://www.fmsoft.cn
@@ -87,6 +109,7 @@ TBC...
 [HybridOS App Framework]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-App-Framework
 [HybridOS View Markup Language]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
 [hiWebKit]: https://github.com/FMSoftCN/hybridos/wiki/hiWebKit:-An-WebKit-Derivative-for-HybridOS
+[hBus]: https://github.com/FMSoftCN/hybridos/wiki/hBus:-a-Secure-Data-Bus-Mechanism
 [HybridOS Foundation Class Library]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Foundation-Class-Library
 [HybridOS Security Design]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Security-Design
 [HybridOS Device Simulation Environment]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Device-Simulation-Environment

@@ -15,24 +15,39 @@ All Rights Reserved.
 [HybridOS View Markup Language], as well as the popular Web standards
 and specifications such as HTML 5.x and CSS 3.
 
-The name is a short for Hybrid-WebKit.
+The name `hiWebKit` is an abbreviation for `Hybrid-WebKit`.
 
-As an extension of famous WebKit, hiWebKit will support HVML and HTML
+As an extension of WebKit, hiWebKit will support HVML and HTML
 at the same time. Therefore, hiWebKit not only supports HVML, but also is
 a great web engine.
 
 ## Main Development Work
 
-1. The MiniGUI port of WebKit. Indeed, [FMSoft Technologies] had been developed
-MiniGUI port for an old WebKit release, you can see
+1. The MiniGUI port of WebKit. Indeed, [FMSoft Technologies] had developed
+MiniGUI port for an old WebKit release; you can refer to
 [mDolphin Core](https://github.com/FMSoftCN/mdolphin-core).
 
-1. Support for HVML. This work involves modifying the HTML parser and
-adding some new interfaces to DOM.
+1. Support for HVML. This work involves modifying the HTML parser (`WebCore/html/`)
+and adding some new interfaces to DOM (`WebCore/dom/`).
+
+1. Support for some bulit-in view types. In hiWebKit, we will introduce
+some general built-in view types for all HybridOS apps, including:
+   * Container. A special view which can contain other views.
+   * RecycleList. A recyclable list view which can be used to handle a lot
+     of items but with a very low memory usage and a responsive interaction.
+   * Animation. An animation formed by a set of static images.
+   * DatePicker. A date (YYYY/MM/DD) picker with animated wheel effect.
+   * TimePicker. A time (HH:MM:SS pm/am) picker with animated wheel effect.
 
 1. A view type customization interface. Like browser plugin, the
-developer can customize a view type for his/her own usage by using the API
+developer can develop a view type for his/her own use by using the API
 of hiWebKit.
+
+1. Special support for the `file` scheme of URL to handle the in-core resource.
+
+1. Special support to open another activity and send Intent data to it.
+
+1. Support for V8 JavaScript engine.
 
 1. Support for the new HTML tags and new CSS specifications according to W3C.
 

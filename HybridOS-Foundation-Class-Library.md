@@ -35,7 +35,7 @@ Therefore, as introduced in [HybridOS Architecture], we use [HybrdOS View Markup
 Language] and [hiWebKit] to support HVML and render the activities.
 
 HFCL implements the view types for HVML and help the developer to create and
-manage resources, activities, and services for HybrdiOS apps. The key features
+manage resource, activities, and services for HybrdiOS apps. The key features
 of HFCL are follow:
 
 * It acts as the framework for the C++ edition of your HybridOS app.
