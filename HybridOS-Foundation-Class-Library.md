@@ -311,7 +311,7 @@ The components of HFCL are classified into the folllowing categories:
     * ...
 
 1. System classes
-    * hBus event and task management
+    * hiBus event and task management
     * SQLite queries
     * JSON data
     * Async task management
@@ -381,7 +381,7 @@ _...The above words are deprecated._
 [HybridOS App Framework]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-App-Framework
 [HybridOS View Markup Language]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
 [hiWebKit]: https://github.com/FMSoftCN/hybridos/wiki/hiWebKit:-An-WebKit-Derivative-for-HybridOS
-[hBus]: https://github.com/FMSoftCN/hybridos/wiki/hBus:-A-Secure-Data-Bus-Mechanism
+[hiBus]: https://github.com/FMSoftCN/hybridos/wiki/hiBus:-A-Secure-Data-Bus-Mechanism
 [HybridOS Foundation Class Library]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Foundation-Class-Library
 [HybridOS Security Design]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Security-Design
 [HybridOS Device Simulation Environment]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Device-Simulation-Environment

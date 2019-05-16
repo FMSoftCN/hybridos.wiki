@@ -369,7 +369,7 @@ The following HTML5 Technologies will be supported in the future releases:
 HybridOS will provide the following extended JavaScript Objects for app:
 
 * SQLite for local database.
-* hBus for communication with the local system services.
+* hiBus for communication with the local system services.
 * MQTT for communication with the cloud and clients.
 
 ## Relationship with C++ App Framework
@@ -561,7 +561,7 @@ _...The above words are deprecated._
 [HybridOS App Framework]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-App-Framework
 [HybridOS View Markup Language]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
 [hiWebKit]: https://github.com/FMSoftCN/hybridos/wiki/hiWebKit:-An-WebKit-Derivative-for-HybridOS
-[hBus]: https://github.com/FMSoftCN/hybridos/wiki/hBus:-A-Secure-Data-Bus-Mechanism
+[hiBus]: https://github.com/FMSoftCN/hybridos/wiki/hiBus:-A-Secure-Data-Bus-Mechanism
 [HybridOS Foundation Class Library]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Foundation-Class-Library
 [HybridOS Security Design]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Security-Design
 [HybridOS Device Simulation Environment]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Device-Simulation-Environment

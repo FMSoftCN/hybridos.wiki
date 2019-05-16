@@ -67,15 +67,15 @@ On device, HybridOS app runs in Linux sandbox.
 
 For more information, please refer to [HybridOS Security Design].
 
-### hBus
+### hiBus
 
-hBus provides a secure data bus mechanism for communication between
+hiBus provides a secure data bus mechanism for communication between
 different modules of the system. One HybridOS app can send commands to
-the specified server via hBus, the server returns the execution result,
+the specified server via hiBus, the server returns the execution result,
 or HybridOS can listen for certain types of events, and the underlying
 server or daemon sends events to the app via uBus.
 
-For more information, please refer to [hBus].
+For more information, please refer to [hiBus].
 
 ### hiWebKit
 
@@ -113,7 +113,7 @@ For more information, please refer to [hybrid.js].
 [HybridOS App Framework]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-App-Framework
 [HybridOS View Markup Language]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
 [hiWebKit]: https://github.com/FMSoftCN/hybridos/wiki/hiWebKit:-An-WebKit-Derivative-for-HybridOS
-[hBus]: https://github.com/FMSoftCN/hybridos/wiki/hBus:-A-Secure-Data-Bus-Mechanism
+[hiBus]: https://github.com/FMSoftCN/hybridos/wiki/hiBus:-A-Secure-Data-Bus-Mechanism
 [HybridOS Foundation Class Library]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Foundation-Class-Library
 [HybridOS Security Design]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Security-Design
 [HybridOS Device Simulation Environment]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Device-Simulation-Environment

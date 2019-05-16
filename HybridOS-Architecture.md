@@ -220,9 +220,9 @@ support for customizing the view type defined by HVML.
 1. hybrid.js provides APIs for the JavaScript edition of one HybridOS app,
 to create and manage resource, activities, and services of it.
 
-1. hBus provides a secure data bus mechanism for communication between
+1. hiBus provides a secure data bus mechanism for communication between
 different modules of the system. One HybridOS app can send commands to
-the specified server via hBus, the server returns the execution result,
+the specified server via hiBus, the server returns the execution result,
 or HybridOS can listen for certain types of events, and the underlying
 server or daemon sends events to the app via uBus. Note that the request
 responder in a HybridOS app sends the response data via Unix Domain socket
@@ -300,7 +300,7 @@ In the future, we will provide serverless computing on the cloud side.
 [HybridOS App Framework]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-App-Framework
 [HybridOS View Markup Language]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-View-Markup-Language
 [hiWebKit]: https://github.com/FMSoftCN/hybridos/wiki/hiWebKit:-An-WebKit-Derivative-for-HybridOS
-[hBus]: https://github.com/FMSoftCN/hybridos/wiki/hBus:-A-Secure-Data-Bus-Mechanism
+[hiBus]: https://github.com/FMSoftCN/hybridos/wiki/hiBus:-A-Secure-Data-Bus-Mechanism
 [HybridOS Foundation Class Library]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Foundation-Class-Library
 [HybridOS Security Design]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Security-Design
 [HybridOS Device Simulation Environment]: https://github.com/FMSoftCN/hybridos/wiki/HybridOS-Device-Simulation-Environment
