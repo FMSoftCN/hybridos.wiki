@@ -35,7 +35,8 @@ some general built-in view types for all HybridOS apps, including:
    * Container. A special view which can contain other views.
    * RecycleList. A recyclable list view which can be used to handle a lot
      of items but with a very low memory usage and a responsive interaction.
-   * Animation. An animation formed by a set of static images.
+   * Animation. A simple animation formed by a set of static images.
+   * CoverFlow. A cover flow formed by a set of static images.
    * DatePicker. A date (YYYY/MM/DD) picker with animated wheel effect.
    * TimePicker. A time (HH:MM:SS pm/am) picker with animated wheel effect.
 
