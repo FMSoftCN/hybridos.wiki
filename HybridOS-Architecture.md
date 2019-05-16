@@ -172,8 +172,8 @@ The following chart shows the software diagram of HybridOS on device-side:
     ------------------------------------------------
     |                  HybridOS Apps                |
     ------------------------------------------------
-    |          HFCL       |        hybird.js        |____       hybrid.js is optional
-    |        hiWebKit     |   V8 JavaScript engine  |    |      V8 is optional
+    |          HFCL       |        hybird.js        |____   (hybrid.js is optional)
+    |        hiWebKit     |   V8 JavaScript engine  |    |  (V8 is optional)
     ------------------------------------------------     |
     |  MiniGUI, Sqlite,       |  HybridOS servers   |____|
     |  Cairo, EGL, OpenGLES2, ----------------------     | hBUS
@@ -181,11 +181,11 @@ The following chart shows the software diagram of HybridOS on device-side:
     |  LibPNG, LibJPEG, ...   |    environment      |    |
     ------------------------------------------------     |
     |             HybridOS daemons                  |____|
-    ------------------------------------------------      
-    |          LibZ, CURL, LibGcrypt, ...           |           Low-level infrastructure libraries
-    |        HAL, C/C++ standard libraries          |           HAL: Hardware abstract layer
+    ------------------------------------------------
+    |          LibZ, CURL, LibGcrypt, ...           | (infrastructure)
+    |        HAL, C/C++ standard libraries          | (HAL: Hardware abstract layer)
      -----------------------------------------------
-    |               Kernel/Drivers                  |           Linux kernel and drivers
+    |               Kernel/Drivers                  |
      -----------------------------------------------
 
 As shown in the diagram, HybridOS provides two API sets:
@@ -216,6 +216,15 @@ support for the various view types defined by HVML.
 
 1. hybrid.js provides APIs for the JavaScript edition of one HybridOS app,
 to create and manage resource, activities, and services of it.
+
+1. hBus provides a secure data bus mechanism for communication between
+different modules of the system. One HybridOS app can send commands to
+the specified server via hBus, the server returns the execution result,
+or HybridOS can listen for certain types of events, and the underlying
+server or daemon sends events to the app via uBus. Note that the request
+responder in a HybridOS app sends the response data via Unix Domain socket
+or other IPC mechanisms of underlying kernel instead of uBus. This is mainly
+due to the performance considerations.
 
 ## Client Side
 
