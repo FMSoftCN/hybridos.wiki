@@ -28,12 +28,12 @@ and try to show you the whole picture of HybridOS and the key features.
 
 ### System components
 
-In this document, we call a software which runs as a process as a `component`. Generally,
-most of components are daemons.
+In this document, we call a software which runs as a process as a `component`.
+Generally, most of components are daemons.
 
 HybridOS integrates the following components:
 
-1. Linux kernel.
+1. Linux or other POSIX-compliant kernel.
 1. Basic runtime utilities such as
     * Busybox
 1. General system services such as
@@ -116,8 +116,9 @@ with the remote clients.
 
 The HybridOS WebSocket Server can
 
-  * act as a remote display of HybridOS app. The user can interact with a HybridOS app
-    in a HTML5 browser, but the HybridOS app is running in the device actually.
+  * act as a remote display of HybridOS app. The user can interact with
+    a HybridOS app in a HTML5 browser on client deivce, but the HybridOS app
+    is running in the device actually.
   * act as a simple H.264 streaming server.
   * act as a text-based command responder.
 
@@ -130,7 +131,8 @@ the endpoint will be passed by the server to your app or service.
 The HybridOS HTTP Server can
 
   * provide a webpage for the system settings, like what a network router does.
-  * provide a webpage for a specific app/service, which shows the current work status.
+  * provide a webpage for a specific app/service, which shows the current
+    system status.
 
 #### HybridOS CoAP Server
 
@@ -175,7 +177,7 @@ The following chart shows the software diagram of HybridOS on device-side:
     |          HFCL       |        hybird.js        |____   (hybrid.js is optional)
     |        hiWebKit     |   V8 JavaScript engine  |    |  (V8 is optional)
     ------------------------------------------------     |
-    |  MiniGUI, Sqlite,       |  HybridOS servers   |____|
+    |  MiniGUI, Sqlite,       |  HybridOS servers   |    |
     |  Cairo, EGL, OpenGLES2, ----------------------     | hBUS
     |  FreeType, HarfBuzz,    | Python 3 runtime    |    |
     |  LibPNG, LibJPEG, ...   |    environment      |    |
@@ -193,6 +195,7 @@ As shown in the diagram, HybridOS provides two API sets:
 1. Use [HybridOS Foundation Class Library] (`HFCL` for short), to write
 an HybridOS app in C++ language, either the activities or the services,
 when your device has a low hardware configuration.
+
 1. Use hybrid.js to develop your HybridOS app in JavaScript language,
 either the activities or the services, when your device has a high hardware
 configuration.
@@ -212,7 +215,7 @@ and specifications such as HTML 5.x and CSS 3.
 
 1. [HybridOS Foundation Class Library] provides APIs to create and manage
 resources, activities, services for your HybridOS apps, also provides
-support for the various view types defined by HVML.
+support for customizing the view type defined by HVML.
 
 1. hybrid.js provides APIs for the JavaScript edition of one HybridOS app,
 to create and manage resource, activities, and services of it.
