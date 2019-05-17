@@ -1,6 +1,5 @@
-# HybridOS Foundation Class Library
-
 HybridOS Specification 01-C  
+Topic: HybridOS Foundation Class Library  
 Author: Vincent Wei  
 Category: App Framework  
 Date: November 2018  

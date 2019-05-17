@@ -1,6 +1,5 @@
-# HybridOS Code and Development Convention
-
 HybridOS Specification 0005  
+Topic: HybridOS Code and Development Convention  
 Author: Vincent Wei  
 Category: General
 Date: November 2018  

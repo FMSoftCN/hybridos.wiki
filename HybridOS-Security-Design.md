@@ -1,6 +1,5 @@
-# HybridOS Security Design
-
 HybridOS Specification 0003  
+Topic: HybridOS Security Design  
 Author: Vincent Wei  
 Category: Security
 Date: November 2018  

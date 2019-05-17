@@ -1,6 +1,5 @@
-# HybridOS HybridOS Device Simulation Environment
-
 HybridOS Specification 0004  
+Topic: HybridOS HybridOS Device Simulation Environment  
 Author: Vincent Wei  
 Category: Development
 Date: November 2018  

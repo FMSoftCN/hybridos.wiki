@@ -1,6 +1,5 @@
-# HybridOS Architecture
-
 HybridOS Specification No. 00  
+Topic: HybridOS Architecture  
 Author: Vincent Wei  
 Category: System Architecture  
 Date: November 2018  
