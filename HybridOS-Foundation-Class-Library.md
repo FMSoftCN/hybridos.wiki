@@ -57,114 +57,128 @@ tree, including the nodes, the content, the style, and the attributes of them.
 
 ## Resource Assets
 
-### In Separate Files
+We treat HVML files, CSS files, JavaScript files, images, and l10n text are
+all resource assets of a HybridOS apps.
 
-TBC...
+Unlike web browser, for an app running in a device or client, the assets
+generally stored locally, either on the filesystem or embedded in the app
+program image.
 
-### In Code
+HybridOS provides an easy and magic way for developer to define the assets
+and bind the assets with your C++ code.
 
-HFCL uses pre-defined C++ macros to define the UI resource. For our user list sample,
-the UI resource file will be like:
+Specifically, HFCL uses pre-defined C++ macros to define the resource assets.
+For our first sample, the main asset file will look like:
 
     begin_app(firstSample)
-
         begin_assets()
-            image(defAvatar, "assets/def-avatar.png")
-
-            begin_css(userAvatar)
-                style(Display,      PV_INLINE_BLOCK)
-                style(Position,     PV_RELATIVE)
-                style(Margin,       PV_LENGTH_PX, 0, 0, 0, 0)
-                style(Padding,      PV_LENGTH_PX, 0, 0, 0, 0)
-                style(Height,       PV_LENGTH_PX, 20)
-                style(Width,        PV_LENGTH_PX, 20)
-                style(BorderRadius, PV_LENGTH_PX, 5, 5, 5, 5)
-            end_css
-
-            begin_css(userName)
-                style(Display,      PV_INLINE_BLOCK)
-                style(Color,        Color::BLACK)
-                style(Background,   Color::WHITE, ...)
-                style(Height,       PV_LENGTH_PX, 20)
-                style(Width,        PV_LENGTH_PX, HS_METRICS_AUTO)
-            end_css
-
-            begin_css(userItem)
-                style(Display,      HS_DISPLAY_BLOCK)
-                style(Height,       PV_LENGTH_PX, 20)
-                style(Width,        PV_LENGTH_PX, 120)
-                style(Border,       HS_BORDER_SOLID, Color::GRAY, 1)
-                style(BorderRadius, PV_LENGTH_PX, 5, 5, 5, 5)
-            end_css
-
-            begin_css(activeItem)
-                style(Color,        Color::WHITE)
-                style(Background,   Color::BLUE, ...)
-            end_css
-
-            begin_css(userList)
-                style(Display,      HS_DISPLAY_BLOCK)
-                style(Color,        Color::BLACK)
-                style(Background,   Color::WHITE, ...)
-                style(Margin,       PV_LENGTH_PX, 5, 10, 5, 10)
-                style(Padding,      PV_LENGTH_PX, 10, 10, 10, 10)
-                style(Width,        PV_LENGTH_PX, HS_METRICS_AUTO)
-                style(Height,       PV_LENGTH_PX, 100)
-                style(Overflow,     HS_OVERFLOW_SCROLL)
-            end_css
-
-            begin_css(panelHeader)
-                ...
-            end_css
-
-            begin_css(panelFooter)
-                ...
-            end_css
+            image(defAvatar, "file:///assets/image/def-avatar.png")
+            css(default, "file:///assets/css/default.css"
+            activity(userList, "file:///assets/hvml/userlist.hvml")
+            activity(userInfo, "file:///assets/hvml/userInfo.hvml")
+            l10n(en, "file:///assets/message/en.mo")
+            l10n(zh_CN, "file:///assets/message/zh_CN.mo")
+            l10n(zh_TW, "file:///assets/message/zh_TW.mo")
         end_assets
+    end_app(en, userList)
 
-        begin_activity(userList)
-            def_name(thePanel)
-            def_name(theHeader)
-            def_name(theList)
-            def_name(theFooter)
+### L10N of Text
 
-            begin_view_template(UserItemView, ItemView, my_style_sheet(normalItem))
-                begin_view(HiddenView, NULL))
-                    set(Name, "id")
-                end_view
-                begin_view(ImageView, my_style_sheet(userAvatar)))
-                    set(Name, "avatar")
-                end_view
-                begin_view(TextView, my_style_sheet(userName)))
-                    set(Name, "name")
-                end_view
-            end_view_template
+For the L10N (localization) text, HFCL provides two ways:
 
-            begin_view(PanelView, my_style_sheet(panel))
-                map(my(thePanel))
-                begin_view(TextView, my_style_sheet(panelHeader))
-                    map(my(theHeader))
-                    set(Content, STRID_TITLE)
-                end_view
-                begin_view(ListView, my_style_sheet(userList))
-                    map(my(theList))
-                    set(ItemTemplate, my_template(UserItemView))
-                    set(Name, "userItem")
-                end_view
-                begin_view(TextView, my_style_sheet(panelFooter))
-                    map(my(theFooter))
-                    set(Content, STRID_COPYING)
-                end_view
+1. Using .mo files of GNU gettext.
+1. Using identifiers instead of text as GNU `gettext` does.
+
+The interpreter `hfclify` can generate the C++ L10N translation
+source files for the app according to the L10N translation file specified
+in the assets section of the app.
+
+The identifiers referred as `STRID_TITLE` or `STRID_COPYING` will be
+defined as C++ macros, and the translation text can be zipped by
+using `zlib`.
+
+### Assets Management
+
+Not like HVML apps, the link of an asset (e.g., an image file) defined in
+a HFCL app is handled as a reference key first. We can integrate the assets
+data into the executable image of your app. We call them as in-core resource.
+If HFCL could not load a specific asset from the in-core resource, it will
+try to load if from the URL specified in the `begin_assets` section.
+
+In this way, HFCL will provide a maximal flexibility for the app developers.
+
+## Activity and Intent
+
+## Customized View
+
+## Service
+
+## Components of HFCL
+
+The components of HFCL are classified into the folllowing categories:
+
+1. Activity management
+    * Resource management
+    * Define customized HVML view types
+    * Activity and intent
+    * Animation and transition
+
+1. Service management
+    * WebSocket responder
+    * HTTP responder
+    * MQTT service provider
+    * ...
+
+1. System classes
+    * hiBus event and task management
+    * SQLite queries
+    * JSON data
+    * Async task management
+
+
+For our user list activity, the asset code will look like:
+
+    begin_activity(userList, ActivityUserList)
+        def_name(thePanel)
+        def_name(theHeader)
+        def_name(theList)
+        def_name(theFooter)
+
+        begin_view_template(UserItemView, ItemView, my_style_sheet(normalItem))
+            begin_view(HiddenView, NULL))
+                set(Name, "id")
             end_view
-        end_activity
-
-        begin_activity(userInfo)
-            begin_view(PanelView, ...)
-                ...
+            begin_view(ImageView, my_style_sheet(userAvatar)))
+                set(Name, "avatar")
             end_view
-        end_activity
+            begin_view(TextView, my_style_sheet(userName)))
+                set(Name, "name")
+            end_view
+        end_view_template
 
-    end_app
+        begin_view(PanelView, my_style_sheet(panel))
+            map(my(thePanel))
+            begin_view(TextView, my_style_sheet(panelHeader))
+                map(my(theHeader))
+                set(Content, STRID_TITLE)
+            end_view
+            begin_view(ListView, my_style_sheet(userList))
+                map(my(theList))
+                set(ItemTemplate, my_template(UserItemView))
+                set(Name, "userItem")
+            end_view
+            begin_view(TextView, my_style_sheet(panelFooter))
+                map(my(theFooter))
+                set(Content, STRID_COPYING)
+            end_view
+        end_view
+    end_activity
+
+    begin_activity(userInfo)
+        begin_view(PanelView, ...)
+            ...
+        end_view
+    end_activity
 
 This file (assume named `firstsample.res.inc") will be pre-compiled by
 your C++ compiler in a magic way:
@@ -245,33 +259,6 @@ and CSS into the HFCL resource source files.
 
 This tool is called `hfclify`, and it will be written in Python.
 
-### L10N of Text
-
-For the L10N (localization) text, HFCL provides two ways:
-
-1. Using .mo files of GNU gettext.
-1. Using identifiers instead of text as GNU `gettext` does.
-
-The interpreter `hfclify` can generate the C++ L10N translation
-source files for the app according to the L10N translation file specified
-in the assets section of the app.
-
-The identifiers referred as `STRID_TITLE` or `STRID_COPYING` will be
-defined as C++ macros, and the translation text can be zipped by
-using `zlib`.
-
-### Assets Management
-
-Not like HVML apps, the link of an asset (e.g., an image file) defined in
-a HFCL app is handled as a reference key first. We can integrate the assets
-data into the executable image of your app. We call them as in-core resource.
-If HFCL could not load a specific asset from the in-core resource, it will
-try to load if from the URL specified in the `begin_assets` section.
-
-In this way, HFCL will provide a maximal flexibility for the app developers.
-
-## Activity and Intent
-
 If you want to change the style sheet of one view on the fly, you can call
 one of the following APIs of HFCL:
 
@@ -289,32 +276,6 @@ list view in your implementation classes manually.
 When you re-generate the resource source file from HVML tags,
 because the real implemenations are seperated from the
 resource source files, the translator will not override your own code.
-
-## Customized View
-
-## Service
-
-## Components of HFCL
-
-The components of HFCL are classified into the folllowing categories:
-
-1. Activity management
-    * Resource management
-    * Define customized HVML view types
-    * Activity and intent
-    * Animation and transition
-
-1. Service management
-    * WebSocket responder
-    * HTTP responder
-    * MQTT service provider
-    * ...
-
-1. System classes
-    * hiBus event and task management
-    * SQLite queries
-    * JSON data
-    * Async task management
 
 ------
 
