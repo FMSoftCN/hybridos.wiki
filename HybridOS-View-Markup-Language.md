@@ -291,13 +291,34 @@ The following markup statements define the user information activity:
 
 ## L10N
 
-Different from webpages, HVML handles the L10N text as an asset of an app. 
+Different from webpages, HVML handles the L10N text as an asset of an app.
 HAE (the HVML user agent) loads the L10N file in JSON and translate the
 localization text according to the identifier.
 
-If you specify a content of `text` with a string started with `$`, the
-string will be treated as the identifier of a text instead of the literal text.
-To escape from the rule, use `\$` for the prefix.
+For easy localization, we introduce a new tag for HVML: `l10n`:
+
+    <h1><l10n>STRID_TITLE</l10n></h1>
+    <p>
+        <l10n>Welcome to the world of <em>HybridOS</em>!</l10n>
+    </p>
+
+You can specify the L10N text file in the head element of an HVML file:
+
+    <!DOCTYPE hvml>
+    <hvml name="firstSample" lang="en">
+        <!-- define the assets of the app, such as the activities, images, L10N text, CSS, and so on -->
+        <head>
+            <!-- the links to the localization translation files */
+            <link rel="localtext" type="text/json" hreflang="zh_CN"
+                    href="/firstSample/assets/messages/zh_CN.json" />
+            <link rel="localtext" type="text/json" hreflang="zh_TW"
+                    href="/firstSample/assets/messages/zh_TW.json" />
+            <link rel="localtext" type="text/json" hreflang="en_US"
+                    href="/firstSample/assets/messages/en_US.json" />
+
+            <link rel="stylesheet" type="text/css" href="/firstSample/assets/default.css" />
+        </head>
+    </hvml>
 
 The content of a L10N text file will look like:
 
