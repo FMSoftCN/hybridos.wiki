@@ -30,7 +30,7 @@ However, mGNGUX still uses the traditional widget-based programming mechanism,
 which does not provide a good solution for decoupling relationship among
 data, interaction, and rendering.
 
-Therefore, as introduced in [HybridOS Architecture], we use [HybrdOS View Markup
+Therefore, as described in [HybridOS Architecture], we use [HybrdOS View Markup
 Language] and [hiWebKit] to support HVML and render the activities.
 
 HFCL implements the view types for HVML and help the developer to create and
@@ -93,7 +93,7 @@ source files for the app according to the L10N translation file specified
 in the assets section of the app.
 
 The identifiers referred as `STRID_TITLE` or `STRID_COPYING` will be
-defined as C++ macros, and the translation text can be zipped by
+defined as C++ macros, and the l10n text table can be zipped by
 using `zlib`.
 
 ### Assets Management
@@ -134,6 +134,9 @@ The components of HFCL are classified into the folllowing categories:
     * JSON data
     * Async task management
 
+------
+
+_The below words are deprecated..._
 
 For our user list activity, the asset code will look like:
 
@@ -275,10 +278,6 @@ list view in your implementation classes manually.
 When you re-generate the resource source file from HVML tags,
 because the real implemenations are seperated from the
 resource source files, the translator will not override your own code.
-
-------
-
-_The below words are deprecated..._
 
 In HFCL, a view template is defined as a derived class of one standard view,
 as shown in the sample:
