@@ -104,6 +104,8 @@ The following code is an example:
 For C++ program, our coding style mainly complies with [Google C++ Style Guide],
 but with the following exceptions:
 
+* Currently, code should target C++17, i.e., should not use C++20 features.
+* Only use libraries and language extensions from C++11 when appropriate.
 * Always use spaces instead of tabs for indentation, and the width of one
   intentation should be 4-space long.
 * For structure data menubers, always use Unix convention without prefix.
@@ -111,9 +113,9 @@ but with the following exceptions:
   the prefix of `m_`.
 * For public class data members, use lower camel casing with the prefix of `m_`.
 * For class functions, use lower camel casing.
-* Use Unix convention for local variables; use lower camel casing for 
+* Use Unix convention for local variables; use lower camel casing for
   parameters of application interface functions; use lower camel casing with
-  a prefix `_` for static global variables; use Unix convention with a 
+  a prefix `_` for static global variables; use Unix convention with a
   prefix `__` for extern global variables.
 * Avoid excessive use of typedef, use basic C/C++ types always when
   it is possible. Only use typedef in the following cases defined by
@@ -160,7 +162,7 @@ Use the following commands in your `~/.vimrc` file:
 
 ## Development Environment
 
-Host operating system: Ubuntu 16.04 LTS
+Host operating system: Ubuntu 18.04 LTS
 
 Please make sure that you have installed the following packages:
 
@@ -176,7 +178,7 @@ Please make sure that you have installed the following packages:
 2. Dependent libraries:
     * libgtk2.0-dev
     * libjpeg-dev
-    * libpng12-dev
+    * libpng16-dev
     * libfreetype6-dev
     * libsqlite3-dev
     * libxml2-dev
