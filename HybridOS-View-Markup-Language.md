@@ -328,31 +328,25 @@ for example:
 Because it is an extension of standard HTML, so the implementation,
 named `hiWebKit`, is a [WebKit] derivative.
 
-In hiWebKit, we will provide more features:
+For more information, please refer to [hiWebKit].
+
+## Extended Features
+
+In HybridOS, we will provide some extended features for device and/or
+client apps:
 
 * Extended DOM interfaces for activity and intent.
 * SQLite interfaces for local database access.
 * hiBus interfaces to interact with the local system services.
 * MQTT interfaces to communicate with the cloud and clients.
 
-For more information, please refer to [hiWebKit].
+## Relationship with HFCL
 
-## Extended JavaScript Objects
+For the C++ edition of your HybridOS app, you use
+[HybridOS Foundation C++ Class Library] (`HFCL` for short) directly.
 
-HybridOS will provide the following extended JavaScript Objects for app:
-
-* SQLite for local database.
-* hiBus for communication with the local system services.
-* MQTT for communication with the cloud and clients.
-
-## Relationship with C++ App Framework
-
-Under C++ language, we use the HybridOS Foundation C++ Class Library
-(`HFCL` for short, see [HybridOS Foundation Class Library]).
-
-HFCL is derived a C++ GUI framework called mGNGUX, which is based on MiniGUI.
-We re-designed HFCL to make this library can be ported easily to other
-host operating system, for example, Windows or macOS.
+HFCL runs based on hiWebKit and provides the most extented interfaces
+for HybridOS apps.
 
 Hybrid App Engine is developed based on HFCL.
 
