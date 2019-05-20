@@ -12,17 +12,20 @@ All Rights Reserved.
 
 ## Introduction
 
-This specification describes the extended HTML 5.3 tags (HVML tags) supported by
-HybridOS, and the basic method to define a HybridOS app.
+This specification describes the extended HTML 5.3 tags (HVML tags)
+supported by HybridOS, and the basic method to define a HybridOS app.
 
 ## The HVML Tags
 
-`HVML` means HybridOS View Markup Language, which defines a few new tags based on
-[HTML 5.3].
+`HVML` means HybridOS View Markup Language, which defines a few new tags
+based on [HTML 5.3].
+
+First, the tag `hvml` is a replacement of the tag `html`, represents this is
+a HVML document.
 
 The HVML tag `view` represents a complex widget which can not be described and
-rendered easily by using the standard HTML 5.3 tags and CSS, for example, a chart,
-a calendar, a meter panel, and so on.
+rendered easily by using the standard HTML 5.3 tags and CSS, for example,
+a chart, a calendar, a meter panel, a watch dial, and so on.
 
 As we know, HTML 5.3 introduced some new tags especially the ones for
 interaction, such as `progress`, `meter`, `details`, `summary`,
@@ -48,7 +51,7 @@ However, you still need to write a piece of script code to clone the
 template in HTML. But in HVML, you can use the following new tags to
 clone a template element without the script code:
 
-* `archetype`: the HVML aliase of HTML `template`.
+* `archetype`: the HVML alias of HTML `template`.
 * `iteration`: define an iteration.
 * `substitution` and `condition`: define conditional substitution.
 
@@ -226,11 +229,11 @@ Different from webpages, HVML handles the L10N text as an asset of an app.
 HAE (the HVML user agent) loads the L10N file in JSON and translate the
 localization text according to the identifier.
 
-For easy localization, we introduce a new tag for HVML: `l10n`:
+For easy localization, we introduce a new section for HVML: `L10N`:
 
-    <h1><l10n>STRID_TITLE</l10n></h1>
+    <h1><![L10N[STRID_TITLE]]></h1>
     <p>
-        <l10n>Welcome to the world of <em>HybridOS</em>!</l10n>
+        <![L10N[Welcome to the world of <em>HybridOS</em>!]]>
     </p>
 
 You can specify the L10N text file in the head element of an HVML file:
@@ -254,7 +257,7 @@ You can specify the L10N text file in the head element of an HVML file:
 The content of a L10N text file will look like:
 
     {
-        "app": "firstSample",
+        "app": "第一个示例",
         "locale": "zh_CN",
         "STRID_TITLE": "HybridOS 的第一个示例应用",
         "STRID_COPYRING": "版权所有 (C) 2018 飞漫软件",
@@ -274,8 +277,8 @@ An app can be defined by using the following markup statements:
     <hvml name="firstSample" lang="en">
         <!-- define the assets of the app, such as the activities, images, L10N text, CSS, and so on -->
         <head>
-            <meta name="activities.act-user-list"   content="userlist.html" default />
-            <meta name="activities.userInfo"        content="userinfo.html" />
+            <meta name="activities::act-user-list"   content="userlist.hvml" default />
+            <meta name="activities::userInfo"        content="userinfo.hvml" />
 
             <!-- the links to the localization translation files */
             <link rel="localtext" type="text/json" hreflang="zh_CN"
@@ -287,9 +290,16 @@ An app can be defined by using the following markup statements:
 
             <link rel="stylesheet" type="text/css" href="/firstSample/assets/default.css" />
         </head>
+
+        <body>
+            <main>
+                <img class="splash" src="file:///assets/images/splash.png" />
+            </main>
+        </body>
     </hvml>
 
-Obviously, if you use the method above to define the app, you need prepare three files:
+Obviously, if you use the method above to define the app, you need to
+prepare three files:
 
 * `index.hvml`: the app;
 * `userlist.hvml`: the `act-user-list` activity;
@@ -300,21 +310,32 @@ Obviously, if you use the method above to define the app, you need prepare three
 HybridOS uses CSS to define the style of all view types. You can apply your own
 CSS to any HVML element as well.
 
-## The HTML5 Technologies Supported
+## The Implementation
 
-The following HTML5 Technologies will be supported by HVML in the first official release:
+The implementation of HVML will be based on the latest WebKit.
+Therefore, the latest HTML5/CSS technologies will be supported well,
+for example:
 
 * canvas and canvas object.
-* WebStorage (including localStorage and sessionStorage)
+* WebStorage
 * WebSocket
 * Geolocation
-
-The following HTML5 Technologies will be supported in the future releases:
-
 * SVG
 * MathML
 * Audio
 * Video
+
+Because it is an extension of standard HTML, so the implementation,
+named `hiWebKit`, is a [WebKit] derivative.
+
+In hiWebKit, we will provide more features:
+
+* Extended DOM interfaces for activity and intent.
+* SQLite interfaces for local database access.
+* hiBus interfaces to interact with the local system services.
+* MQTT interfaces to communicate with the cloud and clients.
+
+For more information, please refer to [hiWebKit].
 
 ## Extended JavaScript Objects
 
