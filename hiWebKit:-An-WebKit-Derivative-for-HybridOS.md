@@ -27,6 +27,11 @@ a great web engine.
 1. The MiniGUI port of WebKit. Indeed, [FMSoft Technologies] had developed
 MiniGUI port for an old WebKit release; you can refer to
 [mDolphin Core](https://github.com/FMSoftCN/mdolphin-core).
+This job consists of the following sub jobs:
+   * Support for DRM and Linux event device in MiniGUI 4.0.x.
+   * Support for EGL on MiniGUI (for OpenGL and OpenGL ES V2).
+   * MiniGUI backend of Cairo (for hardware accelarated 2D graphics).
+   * MiniGUI port of WebKit.
 
 1. Support for HVML. This work involves modifying the HTML parser (`WebCore/html/`)
 and adding some new interfaces to DOM (`WebCore/dom/`).
@@ -47,7 +52,7 @@ of hiWebKit.
 
 1. Special support for the `file` scheme of URL to handle the in-core resource.
 
-1. Special support to open another activity and send Intent data to it.
+1. Special support to open another activity and send intent data to it.
 
 1. Support for V8 JavaScript engine.
 
